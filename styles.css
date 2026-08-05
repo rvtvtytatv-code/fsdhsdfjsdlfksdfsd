@@ -162,12 +162,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-family: "Arial Black", Impact, sans-serif;
   font-size: clamp(62px, 8.3vw, 154px);
   line-height: .79;
-  letter-spacing: -.072em;
+  letter-spacing: .035em !important;
   text-transform: uppercase;
 }
 .hero h1 span { display: block; }
 .h1-shift { padding-left: clamp(25px, 7vw, 110px); color: var(--coral); }
-.h1-accent { font-size: .67em; line-height: .95; margin-top: .16em; color: var(--lime); letter-spacing: -.055em; }
+.h1-accent { font-size: .67em; line-height: .95; margin-top: .16em; color: var(--lime); letter-spacing: .035em !important; }
 .hero-bottom { margin-top: clamp(34px, 5vh, 70px); display: grid; grid-template-columns: minmax(250px, .85fr) 1.15fr; gap: clamp(25px, 4vw, 64px); align-items: end; }
 .hero-bottom p { margin: 0; max-width: 620px; font-size: clamp(17px, 1.4vw, 24px); line-height: 1.45; font-weight: 650; color: rgba(244,240,231,.78); }
 .hero-actions { display: grid; gap: 18px; justify-items: start; }
@@ -783,7 +783,7 @@ select { cursor: pointer; }
   max-width: 1320px;
   font-size: clamp(82px, 9.5vw, 176px);
   line-height: .79;
-  letter-spacing: -.068em;
+  letter-spacing: .035em !important;
   color: #f6f3ea;
   text-shadow: 0 4px 0 rgba(17,21,38,.04), 0 20px 44px rgba(17,21,38,.14);
 }
@@ -1511,7 +1511,7 @@ select { cursor: pointer; }
   max-width: 1480px;
   font-size: clamp(86px, 9.2vw, 170px);
   line-height: .82;
-  letter-spacing: -.065em;
+  letter-spacing: .035em !important;
 }
 
 .hero-text-only .h1-shift {
@@ -2318,7 +2318,7 @@ canvas {
     padding: 0;
     font-size: clamp(46px, 13.5vw, 82px) !important;
     line-height: .88 !important;
-    letter-spacing: -.058em !important;
+    letter-spacing: .035em !important;
     text-align: center;
     text-wrap: balance;
   }
@@ -2336,7 +2336,7 @@ canvas {
     margin-top: .22em;
     font-size: .58em !important;
     line-height: 1.02 !important;
-    letter-spacing: -.045em !important;
+    letter-spacing: .035em !important;
   }
 
   .hero-comma {
@@ -2974,7 +2974,7 @@ canvas {
 
   .hero-text-only h1 {
     line-height: .98 !important;
-    letter-spacing: -.028em !important;
+    letter-spacing: .035em !important;
   }
 
   .hero-text-only h1 > span + span {
@@ -2984,7 +2984,7 @@ canvas {
   .hero-text-only .h1-accent {
     margin-top: .28em !important;
     line-height: 1.08 !important;
-    letter-spacing: -.018em !important;
+    letter-spacing: .035em !important;
   }
 
   .cases-head h2,
@@ -3023,7 +3023,7 @@ canvas {
 
   .hero-text-only h1 {
     line-height: 1 !important;
-    letter-spacing: -.022em !important;
+    letter-spacing: .035em !important;
   }
 
   .cases-head h2,
@@ -3089,5 +3089,99 @@ canvas {
 @media (max-width: 1180px) {
   .case-copy-centropark h3 {
     text-wrap: balance;
+  }
+}
+
+/* =========================================================
+   FINAL HERO LETTER SPACING FIX
+   Меняется только расстояние между буквами главного заголовка.
+   ========================================================= */
+.hero.hero-text-only .hero-copy h1,
+.hero.hero-text-only .hero-copy h1 > span,
+.hero.hero-text-only .hero-copy h1 > .h1-shift,
+.hero.hero-text-only .hero-copy h1 > .h1-accent {
+  letter-spacing: .035em !important;
+  font-kerning: none !important;
+  font-variant-ligatures: none !important;
+  font-feature-settings: "kern" 0, "liga" 0, "clig" 0 !important;
+}
+
+@media (max-width: 900px) {
+  .hero.hero-text-only .hero-copy h1,
+  .hero.hero-text-only .hero-copy h1 > span,
+  .hero.hero-text-only .hero-copy h1 > .h1-shift,
+  .hero.hero-text-only .hero-copy h1 > .h1-accent {
+    letter-spacing: .03em !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero.hero-text-only .hero-copy h1,
+  .hero.hero-text-only .hero-copy h1 > span,
+  .hero.hero-text-only .hero-copy h1 > .h1-shift,
+  .hero.hero-text-only .hero-copy h1 > .h1-accent {
+    letter-spacing: .025em !important;
+  }
+}
+
+/* =========================================================
+   FINAL FIX — СТРОКИ ГЛАВНОГО ЗАГОЛОВКА НЕ СЛИПАЮТСЯ
+   Исправляется только вертикальное расстояние между строками.
+   ========================================================= */
+.hero.hero-text-only .hero-copy h1 {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  row-gap: clamp(12px, 1.1vw, 22px) !important;
+  line-height: 1 !important;
+}
+
+.hero.hero-text-only .hero-copy h1 > span {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  line-height: .92 !important;
+}
+
+.hero.hero-text-only .hero-copy h1 > .h1-accent {
+  margin-top: 0 !important;
+  line-height: .98 !important;
+}
+
+@media (max-width: 900px) {
+  .hero.hero-text-only .hero-copy h1 {
+    row-gap: 10px !important;
+  }
+
+  .hero.hero-text-only .hero-copy h1 > span {
+    line-height: .96 !important;
+  }
+
+  .hero.hero-text-only .hero-copy h1 > .h1-accent {
+    margin-top: 0 !important;
+    line-height: 1 !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero.hero-text-only .hero-copy h1 {
+    row-gap: 8px !important;
+  }
+}
+
+/* =========================================================
+   FINAL FIX V25 — заголовок «ДАДИМ ЕЙ» без наложения строк
+   ========================================================= */
+.brief-visual h2 {
+  line-height: 1.02 !important;
+}
+
+.brief-visual h2 em {
+  line-height: inherit !important;
+}
+
+@media (max-width: 420px) {
+  .brief-visual h2 {
+    line-height: 1.04 !important;
   }
 }
